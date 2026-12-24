@@ -1,76 +1,77 @@
 {
-  "totalSeconds": 56.08,
-  "totalLabel": "00:56",
-  "desktopSrc": "./assets/whaleops_fde_45s_16x9.mp4?v=20261224_pA",
-  "desktopPoster": "./assets/whaleops_poster_45s_16x9.png?v=20261224_pA",
-  "mobileSrc": "./assets/whaleops_fde_45s_4x5.mp4?v=20261224_pA",
-  "mobilePoster": "./assets/whaleops_poster_45s_4x5.png?v=20261224_pA",
+  "totalSeconds": 73.71,
+  "totalSecInt": 74,
+  "totalLabel": "01:14",
+  "desktopSrc": "./assets/whaleops_fde_45s_16x9.mp4?v=20261224_aiops",
+  "desktopPoster": "./assets/whaleops_poster_45s_16x9.png?v=20261224_aiops",
+  "mobileSrc": "./assets/whaleops_fde_45s_4x5.mp4?v=20261224_aiops",
+  "mobilePoster": "./assets/whaleops_poster_45s_4x5.png?v=20261224_aiops",
   "chapters": [
     {
       "id": "s01_hook",
       "sec": 0.0,
       "timeLabel": "00:00",
-      "title": "01 利润暗亏钩子",
-      "desc": "订单日账赚 +$3,680，财务结算却亏 -$890，实差 -$4,570 从哪来？",
+      "title": "01 AI全自动运营钩子",
+      "desc": "告别人工每天 3 小时盯广告、拉补货表：AI 接管 80% 重复运营，高风险动作由老板一键拍板。",
       "targetType": "sandbox",
-      "targetValue": "profit",
-      "actionLabel": "进入利润双视角沙箱核账 →",
-      "duration": 6.41
+      "targetValue": "ads",
+      "actionLabel": "进入 AI 广告自动审批沙箱 →",
+      "duration": 9.12
     },
     {
-      "id": "s02_profit",
-      "sec": 6.41,
-      "timeLabel": "00:06",
-      "title": "02 利润双视角核账",
-      "desc": "订单日账与财务结算同源对照，7项差额逐笔核平，一眼揪出退货冲回与移仓扣费。",
+      "id": "s02_ads",
+      "sec": 9.12,
+      "timeLabel": "00:09",
+      "title": "02 AI广告控速与审批",
+      "desc": "每日自动巡检全店广告并先核库存覆盖，给出 3 套对比方案，人工审批 + 3 分钟后悔窗后规则接口自动写回。",
       "targetType": "sandbox",
-      "targetValue": "profit",
-      "actionLabel": "打开利润对账工作台 →",
-      "duration": 9.95
+      "targetValue": "ads",
+      "actionLabel": "体验 AI 广告控速审批 →",
+      "duration": 15.17
     },
     {
       "id": "s03_inventory",
-      "sec": 16.36,
-      "timeLabel": "00:16",
-      "title": "03 7天库存防断货",
-      "desc": "联动FBA、在途ETA、中转仓与工厂未发六仓库存，提前5天锁定断货缺口。",
+      "sec": 24.29,
+      "timeLabel": "00:24",
+      "title": "03 6仓联动智能补货",
+      "desc": "自动拉通 FBA、在途 ETA、中转仓、待质检与工厂未发六仓库存，父子体占比秒级反推补单。",
       "targetType": "sandbox",
       "targetValue": "inventory",
-      "actionLabel": "打开 6 仓补货预警台 →",
-      "duration": 8.61
+      "actionLabel": "打开 6 仓智能补货台 →",
+      "duration": 13.18
     },
     {
-      "id": "s04_ads",
-      "sec": 24.97,
-      "timeLabel": "00:24",
-      "title": "04 广告控速与审批",
-      "desc": "低库存先防断货再调预算，高风险动作经人工审批 + 3分钟后悔窗后由规则接口执行。",
+      "id": "s04_hub",
+      "sec": 37.47,
+      "timeLabel": "00:37",
+      "title": "04 老板中控与7×24守护",
+      "desc": "5 大常驻守护机器人 7×24 盯盘并秒推飞书/企微，老板在中控台一键拍板，同步以双视角利润核账托底。",
       "targetType": "sandbox",
-      "targetValue": "ads",
-      "actionLabel": "体验广告控速与审批 →",
-      "duration": 9.77
+      "targetValue": "hub",
+      "actionLabel": "体验老板 AI Agent 中控台 →",
+      "duration": 12.75
     },
     {
       "id": "s05_custom",
-      "sec": 34.74,
-      "timeLabel": "00:34",
-      "title": "05 按贵司规则定制",
-      "desc": "鲸鱼兄 6 年亚马逊 FBA 一线实战，对接现有 ERP 与财务口径，按岗位隔离底价。",
+      "sec": 50.22,
+      "timeLabel": "00:50",
+      "title": "05 按贵司SOP深度定制",
+      "desc": "鲸鱼兄 6 年亚马逊 FBA 一线实战，对接现有 ERP 与团队运营 SOP，私有化落地且权限隔离。",
       "targetType": "section",
       "targetValue": "about-founder",
-      "actionLabel": "了解鲸鱼兄与四步交付 →",
-      "duration": 9.92
+      "actionLabel": "了解鲸鱼兄与四步定制 →",
+      "duration": 10.88
     },
     {
       "id": "s06_cta",
-      "sec": 44.66,
-      "timeLabel": "00:44",
-      "title": "06 加微信 15 分钟",
-      "desc": "扫码备注「对账」或「定制」，和鲸鱼兄本人聊 15 分钟业务痛点，首次无需店铺授权。",
+      "sec": 61.1,
+      "timeLabel": "01:01",
+      "title": "06 加微信聊15分钟",
+      "desc": "扫码备注「AI运营」或「定制」，和鲸鱼兄本人聊 15 分钟自动化切入点，首次无需店铺授权。",
       "targetType": "modal",
       "targetValue": "fde_custom_consult",
       "actionLabel": "打开微信二维码，聊 15 分钟",
-      "duration": 11.42
+      "duration": 12.61
     }
   ]
 }
