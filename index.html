@@ -6710,6 +6710,60 @@ section[id] {
   }
 }
 
+
+/* Plan A Dual-Aspect Video (Desktop 16:9 / Mobile WeChat 4:5) */
+.video-ended-wx {
+  margin-top: 16px;
+  background: #0F172A;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #F8FAFC;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.video-ended-wx.is-ended {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+.video-ended-qr-inline {
+  display: none;
+  width: 100%;
+  background: #FFFFFF;
+  color: #0F172A;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+.video-ended-wx.is-ended .video-ended-qr-inline {
+  display: block;
+}
+.video-ended-qr-inline img {
+  width: 220px;
+  max-width: 72vw;
+  height: auto;
+  display: block;
+  margin: 10px auto;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+}
+@media (max-width: 768px) {
+  .video-stage {
+    aspect-ratio: 4 / 5 !important;
+    max-width: 420px;
+    margin: 0 auto;
+    border-radius: 14px;
+  }
+  .video-stage video {
+    object-fit: contain;
+    background: #09101D;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -6758,7 +6812,7 @@ section[id] {
         </p>
         <div class="hero-v2-cta">
           <button type="button" class="btn btn-primary" data-open-modal="fde_custom_consult">加微信，聊 15 分钟</button>
-          <button type="button" class="btn-video-ghost" id="hero-open-video-btn">▶ 看 100 秒实操演示</button>
+          <button type="button" class="btn-video-ghost" id="hero-open-video-btn">▶ 看 56 秒实操案例</button>
         </div>
         <div class="hero-v2-trust">
           <strong>首次交流无需店铺授权或账号密码</strong> · 可先从一个最痛的业务问题开始验证
@@ -6887,7 +6941,7 @@ section[id] {
     </div>
   </section>
 
-  <!-- ===================== 03. 核心案例与交互沙箱（含 100 秒视频切换） ===================== -->
+  <!-- ===================== 03. 核心案例与交互沙箱（含 56 秒实操视频） ===================== -->
   <section id="sandbox" class="ops-section" aria-label="核心实战案例与交互沙箱">
     <div class="ops-container">
       <div class="v2-head">
@@ -6898,7 +6952,7 @@ section[id] {
 
       <div class="sandbox-mode-bar" role="tablist" aria-label="案例体验模式">
         <button type="button" class="sandbox-mode-btn active" id="mode-btn-sandbox" data-sandbox-mode="sandbox" role="tab" aria-selected="true">亲自点一点：交互沙箱</button>
-        <button type="button" class="sandbox-mode-btn" id="mode-btn-video" data-sandbox-mode="video" role="tab" aria-selected="false">▶ 看 100 秒全链路实操视频</button>
+        <button type="button" class="sandbox-mode-btn" id="mode-btn-video" data-sandbox-mode="video" role="tab" aria-selected="false">▶ 看 56 秒实操精讲视频</button>
       </div>
 
       <!-- Pane A: Interactive Sandbox -->
@@ -7349,110 +7403,86 @@ section[id] {
         </div>
       </div>
 
-      <!-- Pane B: 100s Showcase Video -->
+      <!-- Pane B: 56s Plan-A Dual-Aspect Video -->
       <div class="sandbox-panel-pane" id="pane-video">
         <div id="video-showcase">
           <div class="video-theater-card">
-        <div class="video-theater-head">
-          <div class="video-theater-title">
-            <span class="video-theater-kicker">FDE CASE SHOWCASE · 鲸鱼兄实战能力与案例示意视频</span>
-            <h2>100 秒实战能力与案例示意：一次看透 10 大可深度定制工作台 &amp; FDE 落地 4 步法</h2>
-          </div>
-          <div class="video-status-pill" id="video-status-pill">
-            <span class="video-status-dot"></span>
-            <span id="video-status-text">1080p 高清有声示意 · 6 章节覆盖 10 大能力案例与 FDE 定制 4 步法</span>
-          </div>
-        </div>
-        <div class="video-stage" id="video-stage">
-          <video
-            id="overview-video"
-            controls
-            playsinline
-            preload="metadata"
-            poster="./assets/whaleops_video_poster_fde.png?v=20261223_fde"
-          >
-            <source src="./assets/whaleops_fde_showcase_16x9.mp4?v=20261223_fde" type="video/mp4" />
-            您的浏览器暂不支持 HTML5 视频播放。
-          </video>
-          <!-- 优雅降级交互剧场封面：真实 MP4 就绪后自动隐去，离线/加载前可交互预览 6 章节（覆盖 10 大工作台） -->
-          <div class="video-fallback-overlay" id="video-fallback-overlay">
-            <div class="video-fallback-top">
-              <span class="pill pill-cyan">鲸鱼兄 × 鲸智云 · FDE 实战能力案例剧场</span>
-              <span class="num" style="font-size:12.5px;color:#BAE6FD;font-weight:700;" id="vf-time-tag">00:00 / 01:40</span>
-            </div>
-            <div class="video-fallback-center">
-              <button type="button" class="video-play-orb" id="video-play-orb" aria-label="播放全景演示视频">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5.5v13l11-6.5-11-6.5z" />
-                </svg>
-              </button>
-              <span class="video-fallback-badge" id="vf-chapter-badge">CHAPTER 01 · 00:00 01 驾驶舱与利润双视角</span>
-              <h3 class="video-fallback-heading" id="vf-chapter-heading">能力案例 01–02：全局经营驾驶舱 × 利润双视角 0 秒瞬切（按企定制）</h3>
-              <p class="video-fallback-desc" id="vf-chapter-desc">
-                用 100 秒全景呈现鲸鱼兄实战验证过的 10 大可深度定制能力案例示意（4 大业务层），以及「一线业务诊断 → ERP/权限定制 → 私有化敏捷交付 → 陪跑持续进化」FDE 定制落地 4 步法。
-              </p>
-              <div class="video-fallback-metrics" id="vf-chapter-metrics">
-                <span class="video-fb-chip">Google Gemini / GPT 旗舰底座</span>
-                <span class="video-fb-chip">AI Agent 指挥中控台</span>
-                <span class="video-fb-chip">0-Token API 毫秒直调</span>
+            <div class="video-theater-head">
+              <div class="video-theater-title">
+                <span class="video-theater-kicker">CASE WALKTHROUGH · 56 秒实操精讲（桌面 16:9 / 手机微信 4:5 自动适配）</span>
+                <h2>订单赚 $3,680 结算反亏 $890？56 秒看清利润核账与防断货闭环</h2>
+              </div>
+              <div class="video-status-pill" id="video-status-pill">
+                <span class="video-status-dot"></span>
+                <span id="video-status-text">高清有声精讲 · 总长 00:56 · 聚焦利润核账与 7 天库存控速</span>
               </div>
             </div>
-            <div class="video-fallback-bottom">
-              <span id="vf-hint-text">提示：点击下方 6 个章节胶囊可直达对应画面；正式站点随同源目录加载 1080p MP4 自动有声播放。</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-ghost-dark btn-sm" id="vf-retry-video-btn">↻ 重新检测视频源</button>
-                <button type="button" class="btn btn-primary btn-sm" id="vf-jump-sandbox-btn">去对应沙箱实操 →</button>
+            <div class="video-stage" id="video-stage">
+              <video
+                id="overview-video"
+                controls
+                playsinline
+                webkit-playsinline
+                preload="metadata"
+                poster="./assets/whaleops_poster_45s_16x9.png?v=20261224_pA"
+              >
+                <source src="./assets/whaleops_fde_45s_16x9.mp4?v=20261224_pA" type="video/mp4" />
+                您的浏览器暂不支持 HTML5 视频播放。
+              </video>
+              <div class="video-fallback-overlay" id="video-fallback-overlay">
+                <div class="video-fallback-top">
+                  <span class="pill pill-cyan">鲸鱼兄 · 亚马逊 AI 实操案例精讲</span>
+                  <span class="num" style="font-size:12.5px;color:#BAE6FD;font-weight:700;" id="vf-time-tag">00:00 / 00:56</span>
+                </div>
+                <div class="video-fallback-center">
+                  <button type="button" class="video-play-orb" id="video-play-orb" aria-label="播放 56 秒实操精讲视频">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l11-6.5-11-6.5z" />
+                    </svg>
+                  </button>
+                  <span class="video-fallback-badge" id="vf-chapter-badge">CHAPTER 01 · 00:00 利润暗亏钩子</span>
+                  <h3 class="video-fallback-heading" id="vf-chapter-heading">订单日账赚 +$3,680，为什么财务结算反亏 -$890？</h3>
+                  <p class="video-fallback-desc" id="vf-chapter-desc">
+                    56 秒聚焦两个最痛经营场景：订单与财务结算实差 -$4,570 逐笔核平，以及 7 天库存 vs 12 天到货的广告控速审批。
+                  </p>
+                  <div class="video-fallback-metrics" id="vf-chapter-metrics"></div>
+                </div>
+                <div class="video-fallback-bottom">
+                  <span id="vf-hint-text">提示：点击下方章节胶囊可直达对应画面；支持桌面 16:9 与手机微信 4:5 自动适配。</span>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-ghost-dark btn-sm" id="vf-retry-video-btn">↻ 重新加载视频</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="vf-jump-sandbox-btn">去对应沙箱实操 →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chapter-bar-wrap">
+              <div class="chapter-bar-label">
+                <span>章节快进（点击秒跳对应时间戳，自动联动交互沙箱）</span>
+                <span class="num" style="color:#CBD5E1;">总时长 00:56（56 秒）· 脱敏演示案例</span>
+              </div>
+              <div class="chapter-pills" id="video-chapter-pills" role="group" aria-label="视频章节快进"></div>
+              <div class="chapter-caption-bar">
+                <div>
+                  <strong id="chapter-caption-title">00:00 · 01 利润暗亏钩子</strong>：
+                  <span id="chapter-caption-text">订单日账赚 +$3,680，财务结算却亏 -$890，实差 -$4,570 从哪来？</span>
+                </div>
+                <button type="button" class="btn btn-ghost-dark btn-sm" id="chapter-action-btn">进入利润双视角沙箱核账 →</button>
               </div>
             </div>
           </div>
-        </div>
-        <!-- 6 个老板级章节快进胶囊 -->
-        <div class="chapter-bar-wrap">
-          <div class="chapter-bar-label">
-            <span>老板级章节快进胶囊（点击秒跳对应时间戳，自动联动下方 1:1 真实运营沙箱）</span>
-            <span class="num" style="color:#CBD5E1;">总时长 01:40（100 秒）· 10 大能力案例示意 + FDE 定制 4 步法</span>
-          </div>
-          <div class="chapter-pills" id="video-chapter-pills" role="group" aria-label="视频章节快进">
-            <button type="button" class="chapter-pill active" data-sec="0.00" data-chapter="0">
-              <span class="chapter-time">00:00</span>
-              <span class="chapter-title">01 驾驶舱与利润双视角</span>
-            </button>
-            <button type="button" class="chapter-pill" data-sec="20.03" data-chapter="1">
-              <span class="chapter-time">00:20</span>
-              <span class="chapter-title">02 款式预测与6仓补单</span>
-            </button>
-            <button type="button" class="chapter-pill" data-sec="34.64" data-chapter="2">
-              <span class="chapter-time">00:35</span>
-              <span class="chapter-title">03 广告闭环与ROI回溯</span>
-            </button>
-            <button type="button" class="chapter-pill" data-sec="47.79" data-chapter="3">
-              <span class="chapter-time">00:48</span>
-              <span class="chapter-title">04 AI视觉保真与选品精算</span>
-            </button>
-            <button type="button" class="chapter-pill" data-sec="60.44" data-chapter="4">
-              <span class="chapter-time">01:00</span>
-              <span class="chapter-title">05 员工协同、权限与中控</span>
-            </button>
-            <button type="button" class="chapter-pill" data-sec="81.48" data-chapter="5">
-              <span class="chapter-time">01:21</span>
-              <span class="chapter-title">06 FDE深度定制与1v1交流</span>
-            </button>
-          </div>
-          <div class="chapter-caption-bar">
+
+          <div class="video-ended-wx" id="video-ended-wx">
             <div>
-              <strong id="chapter-caption-title">00:00 · 01 驾驶舱与利润双视角</strong>：
-              <span id="chapter-caption-text">拒绝死板通用模板：以下为鲸鱼兄实战跑通的脱敏能力案例示意。01 全局驾驶舱支持多站点/3 级 RBAC 与今日 4 项红牌直达；02 利润双视角实现订单日账 ↔ 财务结算 0 秒瞬切，均可按贵司财务核算口径深度定制。</span>
-            </div>
-            <button type="button" class="btn btn-ghost-dark btn-sm" id="chapter-action-btn">进入 1:1 真实运营沙箱 →</button>
-          </div>
-        </div>
-      </div>
-          <div style="margin-top:16px;background:#0F172A;border:1px solid rgba(148,163,184,0.22);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;color:#F8FAFC;">
-            <div>
-              <div style="font-size:15px;font-weight:800;color:#FFFFFF;margin-bottom:4px;">看完视频，想直接评估自家店铺适合从哪个单点切入？</div>
-              <div style="font-size:13px;color:#94A3B8;">扫码加鲸鱼兄（Jing · 长沙）微信备注「对账」或「定制」，免费聊 15 分钟，无需店铺授权。</div>
+              <div style="font-size:15.5px;font-weight:800;color:#FFFFFF;margin-bottom:4px;">看完视频，想直接评估自家店铺最值得先做哪一块？</div>
+              <div style="font-size:13px;color:#94A3B8;">加鲸鱼兄（Jing · 长沙）微信备注「对账」或「定制」，免费聊 15 分钟，首次交流无需店铺授权。</div>
             </div>
             <button type="button" class="btn btn-primary" data-open-modal="fde_custom_consult">打开微信二维码，聊 15 分钟</button>
+            <div class="video-ended-qr-inline" id="video-ended-qr-inline">
+              <div style="font-size:15px;font-weight:800;color:#0F172A;">鲸鱼兄 · Jing（湖南长沙）微信二维码</div>
+              <img src="/assets/founder_wechat_qr_pure.png?v=20261224" alt="鲸鱼兄微信二维码" data-zoom-qr="1" />
+              <div style="font-size:13px;font-weight:700;color:#1D4ED8;">微信内长按识别 · 备注「对账」或「定制」（首次无需店铺授权）</div>
+            </div>
           </div>
         </div>
       </div>
@@ -7812,8 +7842,12 @@ const BRAND_CONFIG = {
   leadApiEndpoint: 'https://agent-hub.43-129-170-97.sslip.io/api/portal/lead',
   founderPhotoUrl: '',
   overviewVideo: {
-    src: './assets/whaleops_fde_showcase_16x9.mp4?v=20261223_fde',
-    poster: './assets/whaleops_video_poster_fde.png?v=20261223_fde'
+    desktopSrc: './assets/whaleops_fde_45s_16x9.mp4?v=20261224_pA',
+    desktopPoster: './assets/whaleops_poster_45s_16x9.png?v=20261224_pA',
+    mobileSrc: './assets/whaleops_fde_45s_4x5.mp4?v=20261224_pA',
+    mobilePoster: './assets/whaleops_poster_45s_4x5.png?v=20261224_pA',
+    src: './assets/whaleops_fde_45s_16x9.mp4?v=20261224_pA',
+    poster: './assets/whaleops_poster_45s_16x9.png?v=20261224_pA'
   },
   wechatQr: {
     title: '鲸鱼兄（Jing · 长沙）一对一微信交流',
@@ -7895,119 +7929,120 @@ const BRAND_CONFIG = {
     if (typeof switchOpsView === "function") switchOpsView(tabId);
   }
   /* ------------------------------------------------------------------------
-     SECTION 1.5：100 秒 10 模块全景产品演示（Video Showcase + 6 章节覆盖 10 大全链路工作台）
+     SECTION 1.5：56 秒双画幅实操精讲视频（Desktop 16:9 / Mobile WeChat 4:5）
      ------------------------------------------------------------------------ */
-  const VIDEO_TOTAL_DURATION_LABEL = '01:40';
+  const VIDEO_TOTAL_DURATION_LABEL = '00:56';
   const VIDEO_CHAPTERS = [
-    {
-      "sec": 0.0,
-      "end": 20.03,
-      "timeLabel": "00:00",
-      "badge": "CHAPTER 01 · 00:00 01 驾驶舱与利润双视角",
-      "title": "00:00 · 01 驾驶舱与利润双视角",
-      "heading": "能力案例 01–02：全局经营驾驶舱 × 利润双视角 0 秒瞬切（按企定制）",
-      "desc": "拒绝死板通用模板：以下为鲸鱼兄实战跑通的脱敏能力案例示意。01 全局驾驶舱支持多站点/3 级 RBAC 与今日 4 项红牌直达；02 利润双视角实现订单日账 ↔ 财务结算 0 秒瞬切，均可按贵司财务核算口径深度定制。",
-      "chips": [
-        "01 全局经营驾驶舱",
-        "02 订单 ↔ 财务 0 秒瞬切",
-        "按贵司核算口径定制"
-      ],
-      "actionLabel": "去沙箱看驾驶舱与双视角 →",
-      "targetType": "sandbox",
-      "targetValue": "cockpit"
-    },
-    {
-      "sec": 20.03,
-      "end": 34.64,
-      "timeLabel": "00:20",
-      "badge": "CHAPTER 02 · 00:20 02 款式预测与6仓补单",
-      "title": "00:20 · 02 款式预测与6仓补单",
-      "heading": "能力案例 03–04：款式管理 6-Tab 占比反推 × 6 仓 100% 同源补单",
-      "desc": "03 款式管理 6-Tab 支持未来 4 个月自然半月预测、父体定目标按可手调子体占比自动反推并排除清仓款；04 库存预警联通 FBA/在途 ETA/中转/工厂 6 仓同源补单——全部可按贵司供应链周期与备货规则定制。",
-      "chips": [
-        "03 4 个月半月占比反推",
-        "04 6 仓与 ETA 同源",
-        "按贵司供应链周期定制"
-      ],
-      "actionLabel": "去沙箱调预测看 6 仓联动 →",
-      "targetType": "sandbox",
-      "targetValue": "style"
-    },
-    {
-      "sec": 34.64,
-      "end": 47.79,
-      "timeLabel": "00:35",
-      "badge": "CHAPTER 03 · 00:35 03 广告闭环与ROI回溯",
-      "title": "00:35 · 03 广告闭环与ROI回溯",
-      "heading": "能力案例 05：广告深潜 3 套策略审批 → 3 分钟后悔窗 → T+7/T+14 ROI 账本",
-      "desc": "05 广告深潜结合实时 Bid 与库存天数防断货控速，提供 3 套可选策略对比审批；一键同意进 3 分钟后悔窗并 0-Token 自动回写 ERP，追踪 T+7 / T+14 ROI 账本——广告红线与控速逻辑按贵司类目特性定制。",
-      "chips": [
-        "3 套策略对比审批",
-        "3 分钟后悔窗 + 0-Token 回写",
-        "按类目广告红线定制"
-      ],
-      "actionLabel": "去沙箱体验广告闭环与账本 →",
-      "targetType": "sandbox",
-      "targetValue": "ads"
-    },
-    {
-      "sec": 47.79,
-      "end": 60.44,
-      "timeLabel": "00:48",
-      "badge": "CHAPTER 04 · 00:48 04 AI视觉保真与选品精算",
-      "title": "00:48 · 04 AI视觉保真与选品精算",
-      "heading": "能力案例 06–07：AI 视觉 200% 保真质检 × 选品流量缺口与回本精算",
-      "desc": "06 AI 视觉主图工作台一键生成 2000×2000 纯白底主图并做 200% 像素级实物保真质检；07 AI 选品流量台聚合竞品词流量缺口矩阵，拖动滑块实时精算新品毛利与回本周期——支持按贵司视觉规范与选品模型定制。",
-      "chips": [
-        "06 2000×2000 纯白底",
-        "200% 像素级保真纠偏",
-        "07 词库缺口 + 回本测算"
-      ],
-      "actionLabel": "去沙箱体验视觉保真与选品 →",
-      "targetType": "sandbox",
-      "targetValue": "visual"
-    },
-    {
-      "sec": 60.44,
-      "end": 81.48,
-      "timeLabel": "01:00",
-      "badge": "CHAPTER 05 · 01:00 05 员工协同、权限与中控",
-      "title": "01:00 · 05 员工协同、权限与中控",
-      "heading": "能力案例 08–10：员工 AI 工作台 × 3 级 RBAC/SOP × 老板中控台与 5 常驻守护",
-      "desc": "08 员工 AI 工作台自然语言提需求秒接单隔离开发并推飞书/企微自验收；09 3 级 RBAC 严防底价外泄并沉淀 SOP 知识库；10 老板 AI Agent 中控台多专员并行督战并监控 5 个常驻守护机器人——按贵司真实组织架构定制。",
-      "chips": [
-        "08 飞书/企微自验收",
-        "09 3 级 RBAC + SOP 库",
-        "10 老板中控 + 5 守护进程"
-      ],
-      "actionLabel": "👑 进入老板 Agent 中控台 →",
-      "targetType": "sandbox",
-      "targetValue": "hub"
-    },
-    {
-      "sec": 81.48,
-      "end": 100.14,
-      "timeLabel": "01:21",
-      "badge": "CHAPTER 06 · 01:21 06 FDE深度定制与1v1交流",
-      "title": "01:21 · 06 FDE深度定制与1v1交流",
-      "heading": "鲸鱼兄 FDE 深度定制 4 步法：拒绝模板硬套 · 1v1 痛点诊断与私有化落地",
-      "desc": "每家跨境企业的 ERP、利润公式与备货节奏各不相同，不设一刀切模板价。从一线业务诊断出发，贴合现有 ERP 与权限架构高度定制、私有化敏捷交付并持续陪跑进化。欢迎扫码加鲸鱼兄微信，先聊 15 分钟定制思路！",
-      "chips": [
-        "拒绝死板模板硬套",
-        "贴合自家 ERP 与核算口径",
-        "扫码约 15 分钟 1v1 定制交流"
-      ],
-      "actionLabel": "💬 预约 15 分钟 1v1 痛点与定制交流 →",
-      "targetType": "modal",
-      "targetValue": "fde_custom_consult"
-    }
-  ];
+  {
+    "sec": 0.0,
+    "end": 6.41,
+    "timeLabel": "00:00",
+    "badge": "CHAPTER 01 · 00:00 01 利润暗亏钩子",
+    "title": "00:00 · 01 利润暗亏钩子",
+    "heading": "01 利润暗亏钩子",
+    "desc": "订单日账赚 +$3,680，财务结算却亏 -$890，实差 -$4,570 从哪来？",
+    "chips": [
+      "脱敏演示案例",
+      "利润与库存同源",
+      "高风险人工审批"
+    ],
+    "actionLabel": "进入利润双视角沙箱核账 →",
+    "targetType": "sandbox",
+    "targetValue": "profit"
+  },
+  {
+    "sec": 6.41,
+    "end": 16.36,
+    "timeLabel": "00:06",
+    "badge": "CHAPTER 02 · 00:06 02 利润双视角核账",
+    "title": "00:06 · 02 利润双视角核账",
+    "heading": "02 利润双视角核账",
+    "desc": "订单日账与财务结算同源对照，7项差额逐笔核平，一眼揪出退货冲回与移仓扣费。",
+    "chips": [
+      "脱敏演示案例",
+      "利润与库存同源",
+      "高风险人工审批"
+    ],
+    "actionLabel": "打开利润对账工作台 →",
+    "targetType": "sandbox",
+    "targetValue": "profit"
+  },
+  {
+    "sec": 16.36,
+    "end": 24.97,
+    "timeLabel": "00:16",
+    "badge": "CHAPTER 03 · 00:16 03 7天库存防断货",
+    "title": "00:16 · 03 7天库存防断货",
+    "heading": "03 7天库存防断货",
+    "desc": "联动FBA、在途ETA、中转仓与工厂未发六仓库存，提前5天锁定断货缺口。",
+    "chips": [
+      "脱敏演示案例",
+      "利润与库存同源",
+      "高风险人工审批"
+    ],
+    "actionLabel": "打开 6 仓补货预警台 →",
+    "targetType": "sandbox",
+    "targetValue": "inventory"
+  },
+  {
+    "sec": 24.97,
+    "end": 34.74,
+    "timeLabel": "00:24",
+    "badge": "CHAPTER 04 · 00:24 04 广告控速与审批",
+    "title": "00:24 · 04 广告控速与审批",
+    "heading": "04 广告控速与审批",
+    "desc": "低库存先防断货再调预算，高风险动作经人工审批 + 3分钟后悔窗后由规则接口执行。",
+    "chips": [
+      "脱敏演示案例",
+      "利润与库存同源",
+      "高风险人工审批"
+    ],
+    "actionLabel": "体验广告控速与审批 →",
+    "targetType": "sandbox",
+    "targetValue": "ads"
+  },
+  {
+    "sec": 34.74,
+    "end": 44.66,
+    "timeLabel": "00:34",
+    "badge": "CHAPTER 05 · 00:34 05 按贵司规则定制",
+    "title": "00:34 · 05 按贵司规则定制",
+    "heading": "05 按贵司规则定制",
+    "desc": "鲸鱼兄 6 年亚马逊 FBA 一线实战，对接现有 ERP 与财务口径，按岗位隔离底价。",
+    "chips": [
+      "脱敏演示案例",
+      "利润与库存同源",
+      "高风险人工审批"
+    ],
+    "actionLabel": "了解鲸鱼兄与四步交付 →",
+    "targetType": "section",
+    "targetValue": "about-founder"
+  },
+  {
+    "sec": 44.66,
+    "end": 56.08,
+    "timeLabel": "00:44",
+    "badge": "CHAPTER 06 · 00:44 06 加微信 15 分钟",
+    "title": "00:44 · 06 加微信 15 分钟",
+    "heading": "06 加微信 15 分钟",
+    "desc": "扫码备注「对账」或「定制」，和鲸鱼兄本人聊 15 分钟业务痛点，首次无需店铺授权。",
+    "chips": [
+      "脱敏演示案例",
+      "利润与库存同源",
+      "高风险人工审批"
+    ],
+    "actionLabel": "打开微信二维码，聊 15 分钟",
+    "targetType": "modal",
+    "targetValue": "fde_custom_consult"
+  }
+];
+
   function initVideoShowcase() {
     const video = document.getElementById('overview-video');
     const overlay = document.getElementById('video-fallback-overlay');
     const statusText = document.getElementById('video-status-text');
-    const pills = document.querySelectorAll('#video-chapter-pills .chapter-pill');
-    const heroWatchBtn = document.getElementById('hero-watch-video-btn');
+    const pillsHost = document.getElementById('video-chapter-pills');
+    const endedWx = document.getElementById('video-ended-wx');
     const playOrb = document.getElementById('video-play-orb');
     const retryBtn = document.getElementById('vf-retry-video-btn');
     const jumpSandboxBtn = document.getElementById('vf-jump-sandbox-btn');
@@ -8021,34 +8056,46 @@ const BRAND_CONFIG = {
     const capTitle = document.getElementById('chapter-caption-title');
     const capText = document.getElementById('chapter-caption-text');
     if (!video || !overlay) return;
-    // 同步集中配置的视频源与海报地址
-    if (BRAND_CONFIG.overviewVideo) {
-      if (BRAND_CONFIG.overviewVideo.poster) {
-        video.setAttribute('poster', BRAND_CONFIG.overviewVideo.poster);
-      }
-      const sourceEl = video.querySelector('source');
-      if (sourceEl && BRAND_CONFIG.overviewVideo.src) {
-        sourceEl.setAttribute('src', BRAND_CONFIG.overviewVideo.src);
-      }
+
+    // 1. Dynamically render chapter pills from single-source VIDEO_CHAPTERS
+    if (pillsHost) {
+      pillsHost.innerHTML = VIDEO_CHAPTERS.map((ch, idx) => (
+        '<button type="button" class="chapter-pill' + (idx === 0 ? ' active' : '') + '" data-sec="' + ch.sec + '" data-chapter="' + idx + '">' +
+          '<span class="chapter-time">' + escapeHtml(ch.timeLabel) + '</span>' +
+          '<span>' + escapeHtml(ch.heading) + '</span>' +
+        '</button>'
+      )).join('');
     }
+    const pills = document.querySelectorAll('#video-chapter-pills .chapter-pill');
+
+    // 2. Auto-select 4:5 Mobile WeChat MP4 vs 16:9 Desktop MP4
+    const isMobileVid = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+    const ov = BRAND_CONFIG.overviewVideo || {};
+    const chosenSrc = isMobileVid ? (ov.mobileSrc || ov.src) : (ov.desktopSrc || ov.src);
+    const chosenPoster = isMobileVid ? (ov.mobilePoster || ov.poster) : (ov.desktopPoster || ov.poster);
+    if (chosenPoster) video.setAttribute('poster', chosenPoster);
+    const sourceEl = video.querySelector('source');
+    if (sourceEl && chosenSrc) {
+      sourceEl.setAttribute('src', chosenSrc);
+      try { video.load(); } catch (e) {}
+    }
+
     let videoReady = false;
     let activeChapterIdx = 0;
-    // 若同源海报存在，优雅铺底到剧场封面（加载失败静默忽略，不报错）
-    if (BRAND_CONFIG.overviewVideo && BRAND_CONFIG.overviewVideo.poster) {
+
+    if (chosenPoster) {
       const probePoster = new Image();
       probePoster.onload = () => {
         overlay.style.backgroundImage =
-          'linear-gradient(135deg, rgba(11, 18, 33, 0.78) 0%, rgba(17, 28, 51, 0.72) 55%, rgba(15, 23, 42, 0.88) 100%), url("' +
-          BRAND_CONFIG.overviewVideo.poster + '")';
+          'linear-gradient(135deg, rgba(9, 16, 29, 0.78) 0%, rgba(15, 23, 42, 0.85) 100%), url("' + chosenPoster + '")';
       };
-      probePoster.src = BRAND_CONFIG.overviewVideo.poster;
+      probePoster.src = chosenPoster;
     }
+
     function renderChapterState(idx) {
       const ch = VIDEO_CHAPTERS[idx] || VIDEO_CHAPTERS[0];
       activeChapterIdx = idx;
-      pills.forEach((p, i) => {
-        p.classList.toggle('active', i === idx);
-      });
+      pills.forEach((p, i) => p.classList.toggle('active', i === idx));
       if (vfTimeTag) vfTimeTag.textContent = ch.timeLabel + ' / ' + VIDEO_TOTAL_DURATION_LABEL;
       if (vfBadge) vfBadge.textContent = ch.badge;
       if (vfHeading) vfHeading.textContent = ch.heading;
@@ -8061,6 +8108,7 @@ const BRAND_CONFIG = {
       if (captionActionBtn) captionActionBtn.textContent = ch.actionLabel;
       if (jumpSandboxBtn) jumpSandboxBtn.textContent = ch.actionLabel;
     }
+
     function executeChapterAction() {
       const ch = VIDEO_CHAPTERS[activeChapterIdx] || VIDEO_CHAPTERS[0];
       if (ch.targetType === 'modal') {
@@ -8072,43 +8120,45 @@ const BRAND_CONFIG = {
           else document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       } else if (ch.targetType === 'section') {
-        const sec = document.getElementById(ch.targetValue) || document.getElementById('roadmap');
+        const sec = document.getElementById(ch.targetValue) || document.getElementById('about-founder');
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast('已定位至「' + ch.title + '」板块');
+        showToast('已定位至「' + ch.heading + '」板块');
       } else {
         if (typeof window.setSandboxPaneMode === 'function') window.setSandboxPaneMode('sandbox');
-        switchSandboxTab(ch.targetValue);
+        if (ch.targetValue === 'profit') OPS_STATE.profitBasis = 'finance';
+        switchOpsView(ch.targetValue);
         const sb = document.getElementById('sandbox');
         if (sb) sb.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        showToast('已直达「' + ch.title + '」对应交互沙箱');
+        showToast('已直达「' + ch.heading + '」对应交互沙箱');
       }
     }
+
     function markVideoReady() {
       if (videoReady) return;
       videoReady = true;
       overlay.classList.add('hidden');
       if (statusText) {
-        statusText.textContent = '1080p 有声示意已就绪 · 6 章节覆盖 10 大能力案例与 FDE 定制 4 步法（点击秒跳）';
+        statusText.textContent = (isMobileVid ? '手机微信 4:5 高清版已就绪' : '1080p 桌面版已就绪') + ' · 总长 ' + VIDEO_TOTAL_DURATION_LABEL + ' · 点击章节秒跳';
       }
     }
+
     function markVideoFallback() {
       videoReady = false;
       overlay.classList.remove('hidden');
-      if (statusText) {
-        statusText.textContent = '章节互动预览模式 · 同源部署 MP4 后自动有声播放';
-      }
-      if (vfHint) {
-        vfHint.textContent = '当前为离线/轻量预览模式：可点击下方 6 个章节胶囊逐章预览要点，同源部署 assets/whaleops_fde_showcase_16x9.mp4 后自动切换 1080p 有声播放。';
-      }
+      if (statusText) statusText.textContent = '章节互动预览模式 · 点击下方胶囊浏览要点';
+      if (vfHint) vfHint.textContent = '点击下方章节胶囊即可浏览核心要点并直达对应交互沙箱。';
     }
+
     video.addEventListener('loadedmetadata', markVideoReady);
     video.addEventListener('canplay', markVideoReady);
+    video.addEventListener('playing', markVideoReady);
     video.addEventListener('error', markVideoFallback);
-    const sourceTag = video.querySelector('source');
-    if (sourceTag) {
-      sourceTag.addEventListener('error', markVideoFallback);
-    }
-    // 播放时自动高亮同步当前章节胶囊
+    if (sourceEl) sourceEl.addEventListener('error', markVideoFallback);
+    video.addEventListener('ended', () => {
+      if (endedWx) endedWx.classList.add('is-ended');
+      showToast('播放完成！下方可直接长按/扫码加鲸鱼兄微信聊 15 分钟');
+    });
+
     video.addEventListener('timeupdate', () => {
       if (!videoReady) return;
       const cur = video.currentTime || 0;
@@ -8119,85 +8169,56 @@ const BRAND_CONFIG = {
           break;
         }
       }
-      if (matched !== activeChapterIdx) {
-        renderChapterState(matched);
-      }
+      if (matched !== activeChapterIdx) renderChapterState(matched);
     });
-    function jumpToChapter(idx, autoPlay) {
-      const ch = VIDEO_CHAPTERS[idx] || VIDEO_CHAPTERS[0];
+
+    function seekToChapter(idx, autoPlay) {
       renderChapterState(idx);
+      const ch = VIDEO_CHAPTERS[idx] || VIDEO_CHAPTERS[0];
       if (videoReady) {
-        overlay.classList.add('hidden');
         try {
           video.currentTime = ch.sec;
-        } catch (e) {
-          // 忽略浏览器未完成 seekable 时的边界异常
-        }
-        if (autoPlay) {
-          const playPromise = video.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(() => {});
+          if (autoPlay) {
+            const p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
           }
-        }
+        } catch (e) {}
         showToast('已跳转至 ' + ch.title);
-      } else if (autoPlay) {
-        showToast('已切换预览章节：' + ch.title + '（同源加载 MP4 后自动播放）');
+      } else {
+        showToast('已预览章节：' + ch.title);
       }
     }
+
     pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        const idx = Number(pill.getAttribute('data-chapter')) || 0;
-        jumpToChapter(idx, true);
-      });
+      pill.addEventListener('click', () => seekToChapter(Number(pill.getAttribute('data-chapter') || 0), true));
     });
+
     if (playOrb) {
       playOrb.addEventListener('click', () => {
         if (videoReady) {
           overlay.classList.add('hidden');
-          video.play().catch(() => {});
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
         } else {
-          // 尝试重新加载视频源；若仍离线则平滑切换下一章节互动演示
-          video.load();
           const nextIdx = (activeChapterIdx + 1) % VIDEO_CHAPTERS.length;
           renderChapterState(nextIdx);
-          showToast('当前为离线预览封面，已切换至「' + VIDEO_CHAPTERS[nextIdx].title + '」；部署同源 MP4 后点击即播');
         }
       });
     }
     if (retryBtn) {
       retryBtn.addEventListener('click', () => {
-        video.load();
-        showToast('正在检测 ./assets/whaleops_fde_showcase_16x9.mp4?v=20261223_fde 视频源...');
+        try { video.load(); } catch (e) {}
+        showToast('正在重新加载高清视频...');
       });
     }
     if (jumpSandboxBtn) jumpSandboxBtn.addEventListener('click', executeChapterAction);
     if (captionActionBtn) captionActionBtn.addEventListener('click', executeChapterAction);
-    if (heroWatchBtn) {
-      heroWatchBtn.addEventListener('click', () => {
-        const secEl = document.getElementById('video-showcase');
-        if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (videoReady) {
-          overlay.classList.add('hidden');
-          video.currentTime = 0;
-          video.play().catch(() => {});
-        } else {
-          showToast('已定位至 100 秒实战能力与案例示意视频，可点击章节胶囊快速浏览');
-        }
-      });
-    }
+
     renderChapterState(0);
-    // 已有缓冲时直接进入就绪态，否则在短暂超时后优雅呈现章节封面（不报红不白屏）
-    if (video.readyState >= 1) {
-      markVideoReady();
-    } else {
-      setTimeout(() => {
-        if (!videoReady && video.readyState < 1) {
-          markVideoFallback();
-        }
-      }, 900);
-    }
+    if (video.readyState >= 1) markVideoReady();
   }
-    /* ========================================================================
+
+/* ========================================================================
      1:1 真实亚马逊运营交付看板 + 老板 AI Agent 指挥中控台 交互引擎
      ======================================================================== */
   const OPS_RBAC_META = {
@@ -11275,7 +11296,7 @@ const BRAND_CONFIG = {
       b.addEventListener('click', () => window.setSandboxPaneMode(b.getAttribute('data-sandbox-mode')));
     });
 
-    // 2. Hero "看 100 秒实操演示" button
+    // 2. Hero "看 56 秒实操案例" button
     const heroVidBtn = document.getElementById('hero-open-video-btn');
     if (heroVidBtn) {
       heroVidBtn.addEventListener('click', () => {

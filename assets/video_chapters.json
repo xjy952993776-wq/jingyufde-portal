@@ -1,38 +1,76 @@
-[
-  {
-    "time": 0.0,
-    "end": 20.03,
-    "label": "01 驾驶舱与利润双视角",
-    "title": "能力案例 01–02 · 全局经营驾驶舱 & 订单/财务双视角 0 秒瞬切（按企定制）"
-  },
-  {
-    "time": 20.03,
-    "end": 34.64,
-    "label": "02 款式预测与6仓补单",
-    "title": "能力案例 03–04 · 4 个月半月占比反推 × 6 仓与在途 ETA 100% 同源"
-  },
-  {
-    "time": 34.64,
-    "end": 47.79,
-    "label": "03 广告闭环与ROI回溯",
-    "title": "能力案例 05 · 3 套策略审批 → 3 分钟后悔窗 → 0-Token 回写 → T+7/14 ROI 账本"
-  },
-  {
-    "time": 47.79,
-    "end": 60.44,
-    "label": "04 AI视觉保真与选品精算",
-    "title": "能力案例 06–07 · 200% 像素级保真出图 × 竞品流量缺口与回本测算"
-  },
-  {
-    "time": 60.44,
-    "end": 81.48,
-    "label": "05 员工协同、权限与中控",
-    "title": "能力案例 08–10 · 员工工作台 × 3 级 RBAC/SOP × 老板中控台与 5 守护机器人"
-  },
-  {
-    "time": 81.48,
-    "end": 100.14,
-    "label": "06 FDE深度定制与1v1交流",
-    "title": "鲸鱼兄 FDE 深度定制 4 步法 · 拒绝死板模板硬套 · 预约 1v1 痛点诊断交流"
-  }
-]
+{
+  "totalSeconds": 56.08,
+  "totalLabel": "00:56",
+  "desktopSrc": "./assets/whaleops_fde_45s_16x9.mp4?v=20261224_pA",
+  "desktopPoster": "./assets/whaleops_poster_45s_16x9.png?v=20261224_pA",
+  "mobileSrc": "./assets/whaleops_fde_45s_4x5.mp4?v=20261224_pA",
+  "mobilePoster": "./assets/whaleops_poster_45s_4x5.png?v=20261224_pA",
+  "chapters": [
+    {
+      "id": "s01_hook",
+      "sec": 0.0,
+      "timeLabel": "00:00",
+      "title": "01 利润暗亏钩子",
+      "desc": "订单日账赚 +$3,680，财务结算却亏 -$890，实差 -$4,570 从哪来？",
+      "targetType": "sandbox",
+      "targetValue": "profit",
+      "actionLabel": "进入利润双视角沙箱核账 →",
+      "duration": 6.41
+    },
+    {
+      "id": "s02_profit",
+      "sec": 6.41,
+      "timeLabel": "00:06",
+      "title": "02 利润双视角核账",
+      "desc": "订单日账与财务结算同源对照，7项差额逐笔核平，一眼揪出退货冲回与移仓扣费。",
+      "targetType": "sandbox",
+      "targetValue": "profit",
+      "actionLabel": "打开利润对账工作台 →",
+      "duration": 9.95
+    },
+    {
+      "id": "s03_inventory",
+      "sec": 16.36,
+      "timeLabel": "00:16",
+      "title": "03 7天库存防断货",
+      "desc": "联动FBA、在途ETA、中转仓与工厂未发六仓库存，提前5天锁定断货缺口。",
+      "targetType": "sandbox",
+      "targetValue": "inventory",
+      "actionLabel": "打开 6 仓补货预警台 →",
+      "duration": 8.61
+    },
+    {
+      "id": "s04_ads",
+      "sec": 24.97,
+      "timeLabel": "00:24",
+      "title": "04 广告控速与审批",
+      "desc": "低库存先防断货再调预算，高风险动作经人工审批 + 3分钟后悔窗后由规则接口执行。",
+      "targetType": "sandbox",
+      "targetValue": "ads",
+      "actionLabel": "体验广告控速与审批 →",
+      "duration": 9.77
+    },
+    {
+      "id": "s05_custom",
+      "sec": 34.74,
+      "timeLabel": "00:34",
+      "title": "05 按贵司规则定制",
+      "desc": "鲸鱼兄 6 年亚马逊 FBA 一线实战，对接现有 ERP 与财务口径，按岗位隔离底价。",
+      "targetType": "section",
+      "targetValue": "about-founder",
+      "actionLabel": "了解鲸鱼兄与四步交付 →",
+      "duration": 9.92
+    },
+    {
+      "id": "s06_cta",
+      "sec": 44.66,
+      "timeLabel": "00:44",
+      "title": "06 加微信 15 分钟",
+      "desc": "扫码备注「对账」或「定制」，和鲸鱼兄本人聊 15 分钟业务痛点，首次无需店铺授权。",
+      "targetType": "modal",
+      "targetValue": "fde_custom_consult",
+      "actionLabel": "打开微信二维码，聊 15 分钟",
+      "duration": 11.42
+    }
+  ]
+}
