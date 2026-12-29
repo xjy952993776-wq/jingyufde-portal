@@ -1,77 +1,17 @@
 {
-  "totalSeconds": 73.71,
-  "totalSecInt": 74,
-  "totalLabel": "01:14",
-  "desktopSrc": "./assets/whaleops_fde_45s_16x9.mp4?v=20261224_aiops",
-  "desktopPoster": "./assets/whaleops_poster_45s_16x9.png?v=20261224_aiops",
-  "mobileSrc": "./assets/whaleops_fde_45s_4x5.mp4?v=20261224_aiops",
-  "mobilePoster": "./assets/whaleops_poster_45s_4x5.png?v=20261224_aiops",
-  "chapters": [
-    {
-      "id": "s01_hook",
-      "sec": 0.0,
-      "timeLabel": "00:00",
-      "title": "01 AI全自动运营钩子",
-      "desc": "告别人工每天 3 小时盯广告、拉补货表：AI 接管 80% 重复运营，高风险动作由老板一键拍板。",
-      "targetType": "sandbox",
-      "targetValue": "ads",
-      "actionLabel": "进入 AI 广告自动审批沙箱 →",
-      "duration": 9.12
-    },
-    {
-      "id": "s02_ads",
-      "sec": 9.12,
-      "timeLabel": "00:09",
-      "title": "02 AI广告控速与审批",
-      "desc": "每日自动巡检全店广告并先核库存覆盖，给出 3 套对比方案，人工审批 + 3 分钟后悔窗后规则接口自动写回。",
-      "targetType": "sandbox",
-      "targetValue": "ads",
-      "actionLabel": "体验 AI 广告控速审批 →",
-      "duration": 15.17
-    },
-    {
-      "id": "s03_inventory",
-      "sec": 24.29,
-      "timeLabel": "00:24",
-      "title": "03 6仓联动智能补货",
-      "desc": "自动拉通 FBA、在途 ETA、中转仓、待质检与工厂未发六仓库存，父子体占比秒级反推补单。",
-      "targetType": "sandbox",
-      "targetValue": "inventory",
-      "actionLabel": "打开 6 仓智能补货台 →",
-      "duration": 13.18
-    },
-    {
-      "id": "s04_hub",
-      "sec": 37.47,
-      "timeLabel": "00:37",
-      "title": "04 老板中控与7×24守护",
-      "desc": "5 大常驻守护机器人 7×24 盯盘并秒推飞书/企微，老板在中控台一键拍板，同步以双视角利润核账托底。",
-      "targetType": "sandbox",
-      "targetValue": "hub",
-      "actionLabel": "体验老板 AI Agent 中控台 →",
-      "duration": 12.75
-    },
-    {
-      "id": "s05_custom",
-      "sec": 50.22,
-      "timeLabel": "00:50",
-      "title": "05 按贵司SOP深度定制",
-      "desc": "鲸鱼兄 6 年亚马逊 FBA 一线实战，对接现有 ERP 与团队运营 SOP，私有化落地且权限隔离。",
-      "targetType": "section",
-      "targetValue": "about-founder",
-      "actionLabel": "了解鲸鱼兄与四步定制 →",
-      "duration": 10.88
-    },
-    {
-      "id": "s06_cta",
-      "sec": 61.1,
-      "timeLabel": "01:01",
-      "title": "06 加微信聊15分钟",
-      "desc": "扫码备注「AI运营」或「定制」，和鲸鱼兄本人聊 15 分钟自动化切入点，首次无需店铺授权。",
-      "targetType": "modal",
-      "targetValue": "fde_custom_consult",
-      "actionLabel": "打开微信二维码，聊 15 分钟",
-      "duration": 12.61
-    }
+  "totalSeconds":66,
+  "totalSecInt":66,
+  "totalLabel":"01:06",
+  "desktopSrc":"./assets/meeting-wide.mp4",
+  "desktopPoster":"./assets/meeting-wide.jpg",
+  "mobileSrc":"./assets/meeting-mobile.mp4",
+  "mobilePoster":"./assets/meeting-mobile.jpg",
+  "chapters":[
+    {"sec":0,"title":"生意和人手"},
+    {"sec":9.7,"title":"运营认领"},
+    {"sec":26.7,"title":"主管协调"},
+    {"sec":33.9,"title":"老板审批"},
+    {"sec":46.9,"title":"更多工作台模拟场景"},
+    {"sec":58,"title":"单场景试点"}
   ]
 }
